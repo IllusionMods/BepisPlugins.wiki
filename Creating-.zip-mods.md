@@ -8,6 +8,8 @@ Using the .zip format for mods yields a bunch of benefits. At the time of writin
 Features currently in development:
 - [Universal ID auto resolving (no more ID conflicts)](https://github.com/bbepis/BepisPlugins/issues/5)
 
+These are currently placed in a new directory labeled `/mods/`, *without extraction*, that is to say you just plop the zip mod in that folder.
+
 ## Creating a .zip mod
 ### File content
 Right now you can use either asset emulation (raw .png files in the .zip file, similar to the existing asset emulation), or you can have the actual .unity3d files in the zip.
