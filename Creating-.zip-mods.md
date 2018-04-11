@@ -6,7 +6,7 @@ Using the .zip format for mods yields a bunch of benefits. At the time of writin
 - Easy distribution/installation/uninstallation as it's just dragging and dropping a single file
 
 Features currently in development:
-- Universal ID auto resolving (no more ID conflicts)
+- [Universal ID auto resolving (no more ID conflicts)](https://github.com/bbepis/BepisPlugins/issues/5)
 
 ## Creating a .zip mod
 ### File content
