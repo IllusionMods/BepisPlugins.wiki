@@ -1,14 +1,31 @@
 ## Overview
 Using the .zip format for mods yields a bunch of benefits. At the time of writing, the notable gains are:
-- Much lower space usage than raw .unity3d files
-- List loading via raw .csv files instead of needing to have them in an asset bundle
-- Automatic CAB string randomization
-- Easy distribution/installation/uninstallation as it's just dragging and dropping a single file
 
-Features currently in development:
-- [Universal ID auto resolving (no more ID conflicts)](https://github.com/bbepis/BepisPlugins/issues/5)
+  - Much lower space usage than raw .unity3d files
+  - List loading via raw .csv files instead of needing to have them in an asset bundle
+  - Automatic CAB string randomization
+  - Easy distribution/installation/uninstallation as it's just dragging and dropping a single file
+  
+  
+What the universal auto ID resolver means for you:
 
-These are currently placed in a new directory labeled `/mods/`, *without extraction*, that is to say you just plop the zip mod in that folder.
+  - You can use multiple mods together with conflicting IDs, and it'll automatically shift them for you without needing to do anything
+  - This is also carried over to loading/saving cards, so you can share cards made with this with other people who have this plugin without fear of wrong IDs
+  - This is all done in a decentralized way (in other words, without a centralized database), meaning you don't have to register anything, anywhere.
+  
+HOWEVER, there are some catches:
+
+  - Only mods loaded via the .zip format are supported
+  - Mod cards created without this plugin are not compatible, HOWEVER the reverse is not true: You're able to give cards produced by this plugin to people without the plugin and it'll work fine
+  - Your manifest GUID *cannot* change and must be unique to the mod, for this to keep working after mod updates
+  - Your item IDs cannot *cannot* change either for future versions of your mod to work as expected (which is the case for normal mods anyway)
+  - Your item IDs cannot conflict with themselves, i.e. you can't have two hairs in the same mod with the same ID (which is also the case for normal mods)
+  - Your item IDs need to be under 100 million (100,000,000) (for now)
+  
+If you can satisfy all this, then everything is all done behind the scenes to make this as painless as possible, for both modders and end users.
+
+As of writing (r2), currently only hair items, face items and body items are supported, everything else (clothes, accessories) is slated for the next update (r3). This is mainly due to the fact that there are no such mods in those categories, that are available for me to use for testing.
+
 
 ## Creating a .zip mod
 ### File content
