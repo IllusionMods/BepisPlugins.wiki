@@ -1,4 +1,6 @@
 ## Overview
+Zip mods are currently placed in a new directory labeled `/mods/`, *without extraction*, that is to say you just plop the zip mod in that folder.
+
 Using the .zip format for mods yields a bunch of benefits. At the time of writing, the notable gains are:
 
   - Much lower space usage than raw .unity3d files
