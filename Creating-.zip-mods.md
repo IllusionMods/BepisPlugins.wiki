@@ -117,4 +117,4 @@ All lines onwards are the comma separated data, which match the positioning of t
 
 ## Summary
 
-If you prefer to see an actual functioning .zip mod, you can download an example one [here](https://a.safe.moe/GYMaXk7.zip) to study.
+If you prefer to see an actual functioning .zip mod, you can download an example one [here](https://my.mixtape.moe/ionkgy.zip) to study.
