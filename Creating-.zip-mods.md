@@ -117,3 +117,5 @@ All lines onward are the comma separated data, which match the positioning of th
 ## Summary
 
 If you prefer to see an actual functioning .zip mod, you can download an example one [here](https://my.mixtape.moe/ionkgy.zip) to study.
+
+For a step-by-step walkthrough of how to make a texture mod see [this guide](https://github.com/bbepis/BepisPlugins/wiki/Creating-.zip-mods-step-by-step-guide).
