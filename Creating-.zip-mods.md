@@ -7,6 +7,8 @@ Using the .zip format for mods yields a bunch of benefits. At the time of writin
   - List loading via raw .csv files instead of needing to have them in an asset bundle
   - Automatic CAB string randomization
   - Easy distribution/installation/uninstallation as it's just dragging and dropping a single file
+  - Missing mod warnings can help track down mods used by a character
+  - Override parts of assets without overwriting them so your install remains undamaged
   
   
 What the universal auto ID resolver means for you:
@@ -26,8 +28,6 @@ HOWEVER, there are some catches:
   
 If you can satisfy all this, then everything is all done behind the scenes to make this as painless as possible, for both modders and end users.
 
-As of writing (r2), currently only hair items, face items and body items are supported, everything else (clothes, accessories) is slated for the next update (r3). This is mainly due to the fact that there are no such mods in those categories, that are available for me to use for testing.
-
 
 ## Creating a .zip mod
 ### File content
@@ -40,6 +40,7 @@ If you have a file named `bundle.unity3d`, and you want it to appear to the game
 
 where `abdata` and `custom` are folders, and the `custom` folder is inside the `abdata` folder.
 
+When zipping a mod containing a unity3d file you can choose to zip it without compression. This will allow it to be streamed directly from the .zip instead of needing to load the whole thing in to memory, significantly reducing the performance impact and RAM usage. Be warned that CAB string randomization does not work together with streaming so you must manually give all of your unity3d files unique CAB strings.
 
 For asset emulation, say you had a texture named `eye.png`, and wanted it inside an asset bundle called `mt_eye.unity3d` which was placed inside `abdata/custom/`. In this case, you should pretend the asset bundle is actually a folder. The path in the zip file for this would be:
 
@@ -48,9 +49,7 @@ For asset emulation, say you had a texture named `eye.png`, and wanted it inside
 **Note that currently only Texture2D assets are supported via asset emulation, and they have to have the `.png` extension. This will most likely not be extended to include other types of assets.**
 
 ### Manifest
-Every .zip needs a manifest with information about the mod itself. This is required, and the .zip will not be loaded if this file is not included.
-
-This information needs to be placed in `manifest.xml`, and needs to be in the root of the .zip, i.e. not in any folders.
+Every .zip needs a manifest with information about the mod itself. This is required, and the .zip will not be loaded if this file is not included. This information needs to be placed in `manifest.xml`, and needs to be in the root of the .zip, i.e. not in any folders.
 
 Here is an example manifest.xml:
 ```xml
@@ -72,7 +71,7 @@ A description of each entry:
 
 `name` - The display name of your mod. *Optional.*
 
-`version` - The display version of your mod. *Optional.* Can be any text.
+`version` - The display version of your mod. Can be any text. If the user has two mods with the same guid this entry is used to determine which one to load - only the highest version number will be loaded. *Optional.*
 
 `author` - The name of the person who created the mod. *Optional.*
 
@@ -113,7 +112,7 @@ The third line (`Assets/Illusion/assetbundle/chara/list/characustom/00/mt_eye_00
 
 The fourth line are the names of the columns, separated by commas. This information you can also get from SB3U. These are different for every category number.
 
-All lines onwards are the comma separated data, which match the positioning of the column names. Note that if the amount of commas in these lines do not match the amount of commas in the column line (line 4), you will cause *really* weird character model bugs, due to causing the list loader to crash half-way through loading.
+All lines onward are the comma separated data, which match the positioning of the column names. Note that if the amount of commas in these lines do not match the amount of commas in the column line (line 4), you will cause *really* weird character model bugs, due to causing the list loader to crash half-way through loading.
 
 ## Summary
 
