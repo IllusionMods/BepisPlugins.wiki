@@ -1,15 +1,12 @@
 ## Overview
-Zip mods are currently placed in a new directory labeled `/mods/`, *without extraction*, that is to say you just plop the zip mod in that folder.
+Zip mods are currently placed in a new directory labeled `/mods/`, *without extraction*, that is to say you just plop the .zip or .zipmod file in that folder.
 
-Using the .zip format for mods yields a bunch of benefits. At the time of writing, the notable gains are:
+Using the sideloader format for mods yields a bunch of benefits. At the time of writing, the notable gains are:
 
-  - Much lower space usage than raw .unity3d files
   - List loading via raw .csv files instead of needing to have them in an asset bundle
-  - Automatic CAB string randomization
   - Easy distribution/installation/uninstallation as it's just dragging and dropping a single file
   - Missing mod warnings can help track down mods used by a character
-  - Override parts of assets without overwriting them so your install remains undamaged
-  
+  - Override individual assets in asset bundles without overwriting them so your install remains undamaged
   
 What the universal auto ID resolver means for you:
 
@@ -60,6 +57,7 @@ Here is an example manifest.xml:
 	<author>Bepis</author>
 	<description>shitty eye pack</description>
 	<website>abc.xyz</website>
+	<game>Koikatsu</game>
 </manifest>
 ```
 
@@ -78,6 +76,8 @@ A description of each entry:
 `description` - A description of your mod, and/or what it does. *Optional.* Can be as big as you want. Completely up to you about whatever goes in here.
 
 `website` - A URL to your website/link to the page for this mod. *Optional.*
+
+`game` - Specify a game the mod should load on. If left empty, the mod will load for any game that supports Sideloader. Currently "Koikatsu" and "EmotionCreators" are the only valid options. *Optional.*
 
 ***
 
@@ -106,9 +106,9 @@ The first 4 lines must exist, while the first 2 strictly must be numbers only, w
 
 The first line (`408`) is the category number for this list, and each one defines what category this list is for (iris textures, highlight textures, back hair etc.). You can get this number from SB3U.
 
-The second line (`0`) is the distribution number. This is currently not used anywhere in the game, so it is safe to leave it at the default of 0.
+The second line (`0`) is the distribution number. This line is not used by the game but must exist, put anything you like.
 
-The third line (`Assets/Illusion/assetbundle/chara/list/characustom/00/mt_eye_00.bytes`) is the file path of the list, before being packed into an asset bundle. I believe this is just used for internal unity editor purposes, and will never be used in the actual game. You can set this line to whatever you want, but it must exist.
+The third line (`Assets/Illusion/assetbundle/chara/list/characustom/00/mt_eye_00.bytes`) is the file path of the list, before being packed into an asset bundle. This line is not used by the game but must exist, put anything you like.
 
 The fourth line are the names of the columns, separated by commas. This information you can also get from SB3U. These are different for every category number.
 
@@ -116,6 +116,6 @@ All lines onward are the comma separated data, which match the positioning of th
 
 ## Summary
 
-If you prefer to see an actual functioning .zip mod, you can download an example one [here](https://my.mixtape.moe/ionkgy.zip) to study.
+If you prefer to see an actual functioning .zip mod, you can download an example one [here](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/Example%20Zipmod.zip) to study.
 
 For a step-by-step walkthrough of how to make a texture mod see [this guide](https://github.com/bbepis/BepisPlugins/wiki/Creating-.zip-mods-step-by-step-guide).
