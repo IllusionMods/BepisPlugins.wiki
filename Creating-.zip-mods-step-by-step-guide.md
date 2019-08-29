@@ -4,7 +4,7 @@ This guide will walk you through the process of creating your own .zip mod. Spec
 This guide only covers creating a .zip mod using asset emulation using .png files and does not cover how to create a mod using .unity3d files.
 
 ### What you'll need
-* [SB3Utility](http://www.hongfire.com/forum/forum/hentai-lair/hf-modding-translation/86573-sb3utility-releases-and-discussion/page41#post4142045)
+* [SB3Utility](https://github.com/enimaroah/SB3Utility/releases)
 * Image editing software
 
 ### Step 1: Creating the image
@@ -12,12 +12,12 @@ For this example, we will be creating a new body paint. Create a new 512x512 .pn
 
 The lower resolution image will be what displays in the school exploration mode, while the higher resolution image display in the character maker, studio, and H scenes. Putting 'clamp' in the filename indicates to the mod loader that the image should only display once instead of tiling over the entire body.
 
-![Step 1-1](https://imgur.com/zKiguL8.png)
+![Step 1-1](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/1-1.png)
 
 ### Step 2: Creating the thumbnail
 The thumbnail is what will be displayed in the list of items in the character maker. Create a 128x128 .png file and make it look however you like. Ideally it should somewhat resemble your body paint so the user knows what to expect at a glance. Name it example_thumb.png.
 
-![Step 2-1](https://imgur.com/dyrMBOd.png)
+![Step 2-1](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/1-2.png)
 
 ### Step 3: Creating the manifest
 From this point forward it will likely be easiest to work backwards from an existing zip mod. Download the finished example mod [here](https://files.catbox.moe/tgr2oj.zip) and unzip it. Open the manifest.xml file.
@@ -38,22 +38,22 @@ Fill out this information as you see fit. All fields except guid are optional an
 ### Step 4: Creating the list
 Next, you'll need to create a list file. The list tells the game where your files are located so they can be loaded. Open abdata\list\characustom\00\example.csv from the example mod you extracted. Also start SB3Utility and open Koikatu\abdata\list\characustom\00.unity3d from your game installation files. Since you're making a body paint, select mt_body_paint_00.
 
-![Step 4-1](https://imgur.com/iWo1HI3.png)
+![Step 4-1](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/1-3.png)
 
 Although the information in the .csv is already filled out for you, it's important to know where this information comes from in case you want to make anything other than body paints. The first line of your .csv file is the category number. 421 is the category for body paints, you should see the same number on the top tab of SB3Utility. Line 4 of your .csv is the comma separated list of field names. These field names will match the field names of the table in SB3Utility. Line 5 and onward is your list data. You can have as many lines as you have items in your mod, but for now there's only just one. These lines are a comma separated list that will contain the data for each field that match to the field names on line 4. Note that the _low file is not in this list; the game automatically assumes that every texture has a _low version and will automatically attempt to load it when necessary.
 
-![Step 4-2](https://imgur.com/vWFB6WO.png)
+![Step 4-2](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/1-4.png)
 
 ### Step 5: Putting it all together
 Now open the abdata\chara\mt_body_paint_00 folder from the extracted mod and place your example_clamp.png and example_clamp_low.png files here, replacing the existing ones. Next open the abdata\chara\thumb\mt_body_paint_00 folder and place your example_thumb.png here, replacing the existing one.
 
 Finally, zip it all back up and place the .zip file in your Koikatu\mods folder.
 
-![Step 5-1](https://imgur.com/ilzf2g6.png)
+![Step 5-1](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/1-5.png)
 
 If all goes well you should see your body paint in the character maker next time you start the game.
 
-![Step 5-2](https://imgur.com/1r428UY.png)
+![Step 5-2](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/1-6.png)
 
 ### Troubleshooting
 ##### My thumbnails appear as white squares
