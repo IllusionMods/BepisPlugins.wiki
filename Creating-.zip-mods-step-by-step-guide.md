@@ -1,7 +1,9 @@
-## How to create your own .zip mods, a step-by-step guide
-This guide will walk you through the process of creating your own .zip mod. Specifically, you'll be creating a body paint but the process is very similar for creating any texture mod. Instructions will be provided on how to adapt this guide to other categories than body paints, but it may be best to follow the guide from start to finish and create your first working mod before attempting something else.
+## Preface
+This guide will walk you through the process of creating your own zipmod. Specifically, you'll be adding a new body paint, but the process is very similar for creating any texture mod. Instructions will be provided on how to adapt this guide to other categories than body paints, but it may be best to follow the guide from start to finish and create your first working mod before attempting something else.
 
-This guide only covers creating a .zip mod using asset emulation using .png files and does not cover how to create a mod using .unity3d files.
+This guide only covers creating a zipmod using asset emulation (using loose .png files) and does not cover how to create a mod using .unity3d files.
+
+See [this page](https://github.com/bbepis/BepisPlugins/wiki/Creating-.zip-mods) for a detailed explanation of the zipmod format. Open this page in background in case you need to check any details of the steps below.
 
 ### What you'll need
 * [SB3Utility](https://github.com/enimaroah/SB3Utility/releases)
@@ -20,7 +22,7 @@ The thumbnail is what will be displayed in the list of items in the character ma
 ![Step 2-1](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/1-2.png)
 
 ### Step 3: Creating the manifest
-From this point forward it will likely be easiest to work backwards from an existing zip mod. Download the finished example mod [here](https://files.catbox.moe/tgr2oj.zip) and unzip it. Open the manifest.xml file.
+From this point forward it will likely be easiest to work backwards from an existing zip mod. Download the finished example mod [here](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/Example%20zipmod%20step-by-step%20guide.zip?raw=true) and unzip it. Open the manifest.xml file.
 
 Fill out this information as you see fit. All fields except guid are optional and can be left blank or simply deleted. The guid must be unique and you will run in to conflicts if your mod shares a guid with another mod. Using YourName.ModName as a template is a good enough way to ensure uniqueness since it is very unlikely two mods will have both the same name and mod name by accident. If you are using this example as a template it is very important to change the guid to something else.
 
@@ -36,7 +38,7 @@ Fill out this information as you see fit. All fields except guid are optional an
 ```
 
 ### Step 4: Creating the list
-Next, you'll need to create a list file. The list tells the game where your files are located so they can be loaded. Open abdata\list\characustom\00\example.csv from the example mod you extracted. Also start SB3Utility and open Koikatu\abdata\list\characustom\00.unity3d from your game installation files. Since you're making a body paint, select mt_body_paint_00.
+Next, you'll need to create a list file. The list tells the game where your files are located so they can be loaded. Open abdata\list\characustom\00\example.csv from the example mod you extracted. Also start SB3Utility and open Koikatu\abdata\list\characustom\00.unity3d (or the equivalent for your game) from your game installation files. Since you're making a body paint, select mt_body_paint_00.
 
 ![Step 4-1](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/1-3.png)
 
