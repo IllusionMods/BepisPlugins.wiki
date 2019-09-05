@@ -9,6 +9,7 @@ See [this page](https://github.com/bbepis/BepisPlugins/wiki/Creating-.zip-mods) 
 * [SB3Utility](https://github.com/enimaroah/SB3Utility/releases)
 * Image editing software
 
+## Step-by-step guide
 ### Step 1: Creating the image
 For this example, we will be creating a new body paint. Create a new 512x512 .png image and fill it with whatever you like. A basic body paint should be white on a transparent background. Other colors can be used but only white will be modified by the color sliders in game. Save your file as example_clamp.png. Now reduce the size to 256x256 and save another copy as example_clamp_low.png.
 
@@ -57,14 +58,14 @@ If all goes well you should see your body paint in the character maker next time
 
 ![Step 5-2](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/1-6.png)
 
-### Troubleshooting
-##### My thumbnails appear as white squares
+## Troubleshooting
+### My thumbnails appear as white squares
 Make sure your .csv data matches the location of your .png file. If your thumbnail .png file is located at abdata\chara\thumb\mt_body_paint_00\example_thumb.png then your .csv file should have chara/thumb/mt_body_paint_00.unity3d set for ThumbAB and example_thumb set for ThumbTex. Note that example_thumb does not have a .png file extension in the list.
 
-##### I selected the body paint in the list but it doesn't appear on the character
+### I selected the body paint in the list but it doesn't appear on the character
 Same as above, make sure your list matches the file location and file names.
 
-### Adapting this guide for other categories
+## Adapting this guide for other categories
 Many other categories of mods are created in a similar way. For example, if you open mt_face_paint_00.unity3d and select and item you'll see that each one is a 512x512 image with a 256x256 _low version, same as the body paint. Open the 00.unity3d list, select mt_face_paint_00, and you'll see that the category number is 405 and the field names are the same as the body paint field names. Make a copy of your example.csv file, name one example_bodypaint.csv and the other example_facepaint.csv and change the category of the example_facepaint.csv to 405. All the items in the face .csv are pointing to the same .pngs as the body paint .csv, no need to make a separate copy of each .png for your face paints. Now you have two .csv files each with a different category. A zip mod can contain any number of .csv files for as many different categories as you like.
 
 example_bodypaint.csv:
@@ -88,12 +89,12 @@ Clothing patterns are a bit different than body paints. If you open mt_pattern_0
 
 Some other categories are comprised of multiple parts. If you open the 00.unity3d list and select mt_eyeline_up_00 you'll see that upper eyeliners have a field for EyelineUpTex and EyelineShadowTex. Open mt_eyeline_up_00.unity3d and you'll find the textures for both the eyeliner and the shadow. When making an upper eyeliner mod you'll need to include a .png file both the eyeliner and shadow for it to work correctly, and a _low version for each.
 
-### Preparing your mod for release
+## Preparing your mod for release
 There's a few things you'll want to do before you release your mod to the public.
 
 * Make sure your guid is unique. It's very important that you don't use the same one as used in the example, or the same one you used in a previous mod. Sideloader will only ever load one guid; any other mods in the folder with the same guid will be ignored.
 * Make sure your guid is sensible. If someone downloads a card which uses your mod but they don't have your mod installed they will get a missing mod warning containing your mod's guid. If you set the guid to a string of random numbers and letters it may be very difficult for people to track down your mod. Something easy to type in to Google or ask others about is ideal.
 * Change your folder names. In this example we used abdata\chara\mt_body_paint_00 to contain the example.png but you can change that to anything you like. You can create a folder at abdata\chara\your_name\mod_name and put your .pngs in there, just remember to update your .csv file to match. Putting your files in a different folder can help avoid conflicts; sideloader mimics a normal file structure, and like a normal file structure no two files with the same name can exist in the same folder. If someone else makes a mod with the same file names in the same folders your mod uses, only one of them will load.
 * Test your mod. Click on every item you added and make sure they show up on the character correctly. Don't release your mod after some last minute changes that "shouldn't break anything". 
-* If you prefer, you can rename your .zip to .zipmod. Sideloader loads both the same way, but .zipmod will make it less likely that someone extracts your mod and wonders why it doesn't work after not reading the installation instructions
-* Include some installation instructions. Many people coming from Honey Select and other Illusion games are used to extracting the mods. Include along side your mod some simple instructions on where to put the .zip or .zipmod file and you will hopefully have to deal with less tech support questions.
+* Rename your .zip to .zipmod. Sideloader loads both the same way, but .zipmod will make it less likely that someone extracts your mod and wonders why it doesn't work after not reading the installation instructions.
+* Include some installation instructions. Many people coming from Honey Select and other Illusion games are used to extracting the mods. Include along side your mod some simple instructions on where to put the .zipmod file and you will hopefully have to deal with less tech support questions.
