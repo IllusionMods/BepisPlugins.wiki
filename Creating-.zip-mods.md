@@ -32,6 +32,7 @@ There are some catches that need to be taken into account when creating zipmods:
   - Your manifest GUID *cannot* change and must be unique to the mod, otherwise the old cards using your mods will be broken.
   - Your item IDs cannot *cannot* change either for future versions of your mod to work as expected (which is the case for normal mods anyway).
   - Your item IDs cannot conflict with themselves, i.e. you can't have two hairs in the same mod with the same ID (which is also the case for normal mods). You can hovewer make two separate zipmods with conflicting IDs, and the conflicts will be correctly resolved.
+  - The CAB-string of any unity3d files must be unique (which is also the case for normal mods).
   - Your item IDs need to be numbers under 100 million (100,000,000).
   
 If you can satisfy all this, then everything is all done behind the scenes to make this as painless as possible, for both modders and end users.
@@ -122,3 +123,6 @@ The third line (`Assets/Illusion/assetbundle/chara/list/characustom/00/mt_eye_00
 The fourth line are the names of the columns, separated by commas. This information you can also get from SB3U. These are different for every category number.
 
 All lines onward are the comma separated data, which match the positioning of the column names. Note that if the amount of commas in these lines do not match the amount of commas in the column line (line 4), you will cause *really* weird character model bugs, due to causing the list loader to crash half-way through loading.
+
+### Compression
+Zipmods should be zipped without compression so that Sideloader can stream the asset bundle directly from the .zip file. Zipmods with compression will be loaded in to memory which, with enough mods, can quickly consume all of the user's available RAM, resulting in game crashes. To reduce the file size of mods, it is recommended to compress the asset bundle with LZ4 compression either in Unity editor when building the asset bundle or with SB3UGS.
