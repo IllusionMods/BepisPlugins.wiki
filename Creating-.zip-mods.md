@@ -77,7 +77,7 @@ A description of each entry:
 
 `website` - A URL to your website/link to the page for this mod. *Optional.*
 
-`game` - Specify a game the mod should load on. If left empty, the mod will load for any game that supports Sideloader. Currently "Koikatsu" and "EmotionCreators" are the only valid options. *Optional.*
+`game` - Specify a game the mod should load on. If left empty, the mod will load for any game that supports Sideloader. Currently "Koikatsu", "EmotionCreators", and "AI Girl" are the only valid options. *Optional.*
 
 ***
 
