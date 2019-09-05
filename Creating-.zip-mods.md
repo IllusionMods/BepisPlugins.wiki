@@ -1,30 +1,40 @@
+## Preface
+This is an in-depth explanation of the zipmod format. It contains a description of why zipmods are better than directly modifying game files, how zipmods are made, and how they work.
+
+See [this guide](https://github.com/bbepis/BepisPlugins/wiki/Creating-.zip-mods-step-by-step-guide) for a step-by-step walkthrough of how to make a simple texture mod. Leave this page open in case you need to check any details of the provided steps.
+
+You can download an example zipmod [here](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/Example%20Zipmod.zip?raw=true) to study as you read this guide. You can use it as a base for your own zipmods if you want to.
+
 ## Overview
-Zip mods are currently placed in a new directory labeled `/mods/`, *without extraction*, that is to say you just plop the .zip or .zipmod file in that folder.
+**Zipmod** (also known as **zip mod**, **sideloader mod**, **soft mod**) is a format for self-contained and easy-to-install-and-remove content mods (not code). Zipmods were created as a solution to many issues present when creating mods for Illusion games. They were first created for use in Koikatu, but were later ported to EmotionCreators and AI-Shoujo. Zipmods usually have the .zipmod extension, but they can also have .zip extension for testing and limited distribution. 
 
-Using the sideloader format for mods yields a bunch of benefits. At the time of writing, the notable gains are:
+Zipmods are loaded by the plugin **Sideloader**. Without the plugin they will not work. It is included in BepisPlugins for your particular game. Most if not all repacks and patches include Sideloader.
 
-  - List loading via raw .csv files instead of needing to have them in an asset bundle
-  - Easy distribution/installation/uninstallation as it's just dragging and dropping a single file
-  - Missing mod warnings can help track down mods used by a character
-  - Override individual assets in asset bundles without overwriting them so your install remains undamaged
-  
+Zipmods are distributed as a single file that should never be extracted by the user. They have to be placed in a directory labeled `/mods/` in the game's root directory (where the .exe is). The directory has to be manually created if it doesn't already exist. Subfolders can be created for organization - everything inside mods folder will get loaded, including files inside subfolders.
+
+### Features
+Using the zipmod format for your mods yields many benefits. At the time of writing, the notable gains are:
+  - List loading is done via plain, loose .csv files instead of having to place them in an asset bundle.
+  - Easy distribution/installation/uninstallation - it's just dragging and dropping a single file. Thanks to the standardized manifests contained in all zipmods, mod managers are very easy to implement.
+  - Missing mod warnings - in case a mod is missing, it's guid will be shown to the user to help track down missing mods used by a character card or a scene.
+  - It's possible to override only some assets in game's asset bundles, and the original files are never replaced. Multiple mods can override different parts of the same asset bundle with no issues.
+  - Low to no chance of mod conflicts - it's perfectly acceptable to install ALL zipmods released for a game, and expect them to work with no issues (unless multiple zipmods try to override the same game asset, in which case a random one is picked).
+
 What the universal auto ID resolver means for you:
-
   - You can use multiple mods together with conflicting IDs, and it'll automatically shift them for you without needing to do anything
   - This is also carried over to loading/saving cards, so you can share cards made with this with other people who have this plugin without fear of wrong IDs
   - This is all done in a decentralized way (in other words, without a centralized database), meaning you don't have to register anything, anywhere.
-  
-HOWEVER, there are some catches:
 
-  - Only mods loaded via the .zip format are supported
-  - Mod cards created without this plugin are not compatible, HOWEVER the reverse is not true: You're able to give cards produced by this plugin to people without the plugin and it'll work fine
-  - Your manifest GUID *cannot* change and must be unique to the mod, for this to keep working after mod updates
-  - Your item IDs cannot *cannot* change either for future versions of your mod to work as expected (which is the case for normal mods anyway)
-  - Your item IDs cannot conflict with themselves, i.e. you can't have two hairs in the same mod with the same ID (which is also the case for normal mods)
-  - Your item IDs need to be under 100 million (100,000,000) (for now)
+### Warnings
+There are some catches that need to be taken into account when creating zipmods:
+  - Only mods loaded via the .zipmod (renamed .zip) format are supported
+  - Cards that use hardmods are not guaranteed to be compatible (sideloader will attempt to load them, but it will not be able to resolve any conflicts). HOWEVER you are able to give cards that use zipmods to people without the plugin, and it'll work fine assuming that they have the necessary harmods.
+  - Your manifest GUID *cannot* change and must be unique to the mod, otherwise the old cards using your mods will be broken.
+  - Your item IDs cannot *cannot* change either for future versions of your mod to work as expected (which is the case for normal mods anyway).
+  - Your item IDs cannot conflict with themselves, i.e. you can't have two hairs in the same mod with the same ID (which is also the case for normal mods). You can hovewer make two separate zipmods with conflicting IDs, and the conflicts will be correctly resolved.
+  - Your item IDs need to be numbers under 100 million (100,000,000).
   
 If you can satisfy all this, then everything is all done behind the scenes to make this as painless as possible, for both modders and end users.
-
 
 ## Creating a .zip mod
 ### File content
@@ -69,18 +79,17 @@ A description of each entry:
 
 `name` - The display name of your mod. *Optional.*
 
-`version` - The display version of your mod. Can be any text. If the user has two mods with the same guid this entry is used to determine which one to load - only the highest version number will be loaded. *Optional.*
+`version` - The display version of your mod. Can be any text, but for the versioning to work correctly it's recommended to use the major.minor[.revision] format (e.g. 4.8.1, 1.0, 6.9, 13.3.7). If the user has two mods with the same guid (e.g. he updated your mod without removing the old version) this entry is used to determine which one to load - only the highest version number will be loaded. If version is missing or two zipmods have the same version, a random one is loaded. *Optional.*
 
-`author` - The name of the person who created the mod. *Optional.*
+`author` - The name of the person who created the mod. Should be in a single line and below 50 characters. *Optional.*
 
 `description` - A description of your mod, and/or what it does. *Optional.* Can be as big as you want. Completely up to you about whatever goes in here.
 
-`website` - A URL to your website/link to the page for this mod. *Optional.*
+`website` - A http link to your website/page for this mod. *Optional.*
 
 `game` - Specify a game the mod should load on. If left empty, the mod will load for any game that supports Sideloader. Currently "Koikatsu", "EmotionCreators", and "AI Girl" are the only valid options. *Optional.*
 
 ***
-
 
 If you want a bare minimum template, you can use this:
 ```xml
@@ -113,9 +122,3 @@ The third line (`Assets/Illusion/assetbundle/chara/list/characustom/00/mt_eye_00
 The fourth line are the names of the columns, separated by commas. This information you can also get from SB3U. These are different for every category number.
 
 All lines onward are the comma separated data, which match the positioning of the column names. Note that if the amount of commas in these lines do not match the amount of commas in the column line (line 4), you will cause *really* weird character model bugs, due to causing the list loader to crash half-way through loading.
-
-## Summary
-
-If you prefer to see an actual functioning .zip mod, you can download an example one [here](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/Example%20Zipmod.zip) to study.
-
-For a step-by-step walkthrough of how to make a texture mod see [this guide](https://github.com/bbepis/BepisPlugins/wiki/Creating-.zip-mods-step-by-step-guide).
