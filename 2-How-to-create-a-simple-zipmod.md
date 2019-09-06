@@ -3,7 +3,7 @@ This guide will walk you through the process of creating your own zipmod. Specif
 
 This guide only covers creating a zipmod using asset emulation (using loose .png files) and does not cover how to create a mod using .unity3d files.
 
-See [this page](https://github.com/bbepis/BepisPlugins/wiki/Creating-.zip-mods) for a detailed explanation of the zipmod format. Open this page in background in case you need to check any details of the steps below.
+See [this page](https://github.com/bbepis/BepisPlugins/wiki/1-Introduction-to-zipmod-format) for a detailed explanation of the zipmod format. Keep it open in case you need to check detailed explanations for any of the steps below.
 
 ### What you'll need
 * [SB3Utility](https://github.com/enimaroah/SB3Utility/releases)
