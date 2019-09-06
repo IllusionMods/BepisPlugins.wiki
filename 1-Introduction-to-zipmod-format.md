@@ -1,7 +1,7 @@
 ## Preface
 This is an in-depth explanation of the zipmod format. It contains a description of why zipmods are better than directly modifying game files, how zipmods are made, and how they work.
 
-See [this guide](https://github.com/bbepis/BepisPlugins/wiki/Creating-.zip-mods-step-by-step-guide) for a step-by-step walkthrough of how to make a simple texture mod. Leave this page open in case you need to check any details of the provided steps.
+See [this guide](https://github.com/bbepis/BepisPlugins/wiki/2-How-to-create-a-simple-zipmod) for a step-by-step walkthrough of how to make a simple texture mod. Leave this page open in case you need to check any details of the provided steps.
 
 You can download an example zipmod [here](https://github.com/bbepis/BepisPlugins/blob/master/Wiki%20Content/Example%20Zipmod.zip?raw=true) to study as you read this guide. You can use it as a base for your own zipmods if you want to.
 
