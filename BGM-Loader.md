@@ -7,7 +7,7 @@ Intro clips replace the "Koikatsu!" voice clips when the game starts. They have 
 ### BGM clips
 BGM clips replace the background music played in the game. They have to be placed inside BepInEx\Plugins\BGM and be in .ogg format. Their filenames need to be in BGMxx.ogg format, where xx is the number of the background music, e.g. `\Koikatsu\BepInEx\Plugins\BGM\BGM00.ogg`
 
-#### List of background clips used by the game
+#### List of background clips used by Koikatsu
 ```
 BGM00 - Title
 BGM01 - MapMoveDay
