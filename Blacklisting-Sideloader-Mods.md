@@ -1,5 +1,5 @@
 ## Overview
-Sideloader can be made to ignore specific mods, preventing them from being loaded in order to filter out mods you don't want to see anymore. This can be useful when downloading a modpack for example with [KKManager](https://github.com/IllusionMods/KKManager) since removing or editing the mods will cause them to be downloaded again and your changes undone. Blacklists are .xml files in the BepInEx\config folder and can have any file name or be placed in subfolders.
+Sideloader can be made to ignore specific mods, preventing them from being loaded in order to filter out mods you don't want to see anymore. This can be useful when downloading a modpack for example with [KKManager](https://github.com/IllusionMods/KKManager) since removing or editing the mods will cause them to be downloaded again and your changes undone. Blacklists are .xml files in the mods folder and can have any file name or be placed in subfolders.
 
 ## Blacklisting Mods
 A simple blacklist looks like this:
