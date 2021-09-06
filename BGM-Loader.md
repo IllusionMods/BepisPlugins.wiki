@@ -7,7 +7,7 @@ Intro clips replace the voice clips when the game starts. They have to be placed
 ### BGM clips
 BGM clips replace the background music played in the game. They have to be placed inside `BepInEx\Plugins\BGM` and be in .ogg format. Their filenames need to be in `BGMxx.ogg` format, where xx is the number of the background music, e.g. `\Koikatsu\BepInEx\Plugins\BGM\BGM00.ogg`. Different games use different numbers for different BGMs, but 00 is universally the title music.
 
-#### List of background clips used by Koikatsu
+#### List of background clips used by Koikatu
 ```
 BGM00 - Title
 BGM01 - MapMoveDay
@@ -37,4 +37,38 @@ BGM24 - Lively
 BGM25 - Park
 BGM26 - Caffe
 BGM27 - Config
+```
+
+#### List of background clips used by Koikatsu Sunshine
+```
+SONG00 - Title
+BGM00 - MapMoveMorning
+BGM01 - Gasshukujo
+BGM01 - Hotel
+BGM01 - Hukuya
+BGM01 - Minshuku
+BGM01 - Omiyageya
+BGM01 - ShopDaytime
+BGM02 - HScene
+BGM03 - Esthetic / Oiling
+BGM03 - ShopNight
+BGM04 - MapMoveNoon
+BGM05 - MapMoveEvening
+BGM06 - Encounter
+BGM07 - Communication
+BGM08 - Lover
+BGM09 - Follow
+BGM10 - InfomationCenter
+BGM11 - FemaleOnly
+BGM11 - HScenePeep
+BGM12 - MorningMenu
+BGM12 - SystemMenu
+BGM13 - Reminiscence
+BGM14 - SecretBeach
+BGM15 - MapMoveNight
+BGM16 - Romantic
+BGM17 - Sad
+BGM18 - Dark
+BGM18 - CharaMaker
+BGM19 - FolkDance
 ```
