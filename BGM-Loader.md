@@ -5,7 +5,7 @@ Loads custom BGMs and clips played on game startup. Stock audio is replaced duri
 Intro clips replace the voice clips when the game starts. They have to be placed inside BepInEx\Plugins\IntroClips and be in .wav format. They can have any filenames, as long as they have the .wav extension, e.g. `\BepInEx\Plugins\IntroClips\evil-laugh.wav`. Intro clips are only supported in some games.
 
 ### BGM clips
-BGM clips replace the background music played in the game. They have to be placed inside `BepInEx\Plugins\BGM` and be in .ogg format. Their filenames need to be in `<name>.ogg` format, where <name> can be found in the lists below (e.g. `\Koikatsu\BepInEx\Plugins\BGM\BGM00.ogg`). Different games use different numbers for different BGMs, but 00 is usually the title music.
+BGM clips replace the background music played in the game. They have to be placed inside `BepInEx\Plugins\BGM` and be in .ogg format. Their filenames need to be in `<name>.ogg` format, where the name can be found in the lists below (e.g. `\Koikatsu\BepInEx\Plugins\BGM\BGM00.ogg`). Different games use different numbers for different BGMs, but 00 is usually the title music.
 
 #### List of background clip names used by Koikatu
 Filenames are in `BGMxx.ogg` format, where xx is the number of the background music. 
