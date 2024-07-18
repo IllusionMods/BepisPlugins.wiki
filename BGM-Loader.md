@@ -82,7 +82,7 @@ There is no clip list currently available.
 ```
 
 #### List of background clip names used by HoneySelect2
-Filenames are in `HS2_BGM_xx.ogg` or `HS2A_BGM_xx.ogg` format, where xx is the number of the background music. HS2 refers to clips from the base game, while HS2A refers to clips added in the DX expansion.
+Filenames are in `HS2_BGM_xx.ogg` or `HS2A_BGM_xx.ogg` format, where xx is the number of the background music. HS2 refers to clips from the base game, while HS2A refers to clips added in the DX expansion. The `AI_BGM_xx.ogg` format is also supported if the BGM comes from AI-Shoujo, somehow.
 ```
 There is no clip list currently available.
 ```
