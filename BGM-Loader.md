@@ -5,9 +5,10 @@ Loads custom BGMs and clips played on game startup. Stock audio is replaced duri
 Intro clips replace the voice clips when the game starts. They have to be placed inside BepInEx\Plugins\IntroClips and be in .wav format. They can have any filenames, as long as they have the .wav extension, e.g. `\BepInEx\Plugins\IntroClips\evil-laugh.wav`. Intro clips are only supported in some games.
 
 ### BGM clips
-BGM clips replace the background music played in the game. They have to be placed inside `BepInEx\Plugins\BGM` and be in .ogg format. Their filenames need to be in `BGMxx.ogg` format, where xx is the number of the background music, e.g. `\Koikatsu\BepInEx\Plugins\BGM\BGM00.ogg`. Different games use different numbers for different BGMs, but 00 is universally the title music.
+BGM clips replace the background music played in the game. They have to be placed inside `BepInEx\Plugins\BGM` and be in .ogg format. Their filenames need to be in `<name>.ogg` format, where <name> can be found in the lists below (e.g. `\Koikatsu\BepInEx\Plugins\BGM\BGM00.ogg`). Different games use different numbers for different BGMs, but 00 is usually the title music.
 
-#### List of background clips used by Koikatu
+#### List of background clip names used by Koikatu
+Filenames are in `BGMxx.ogg` format, where xx is the number of the background music. 
 ```
 BGM00 - Title
 BGM01 - MapMoveDay
@@ -39,7 +40,8 @@ BGM26 - Caffe
 BGM27 - Config
 ```
 
-#### List of background clips used by Koikatsu Sunshine
+#### List of background clip names used by Koikatsu Sunshine
+Filenames are in `BGMxx.ogg` format (except for the title music), where xx is the number of the background music. 
 ```
 SONG00 - Title
 BGM00 - MapMoveMorning
@@ -71,4 +73,16 @@ BGM17 - Sad
 BGM18 - Dark
 BGM18 - CharaMaker
 BGM19 - FolkDance
+```
+
+#### List of background clip names used by AI-Shoujo
+Filenames are in `BGMxx.ogg` format, where xx is the number of the background music.
+```
+There is no clip list currently available.
+```
+
+#### List of background clip names used by HoneySelect2
+Filenames are in `HS2_BGM_xx.ogg` or `HS2A_BGM_xx.ogg` format, where xx is the number of the background music. HS2 refers to clips from the base game, while HS2A refers to clips added in the DX expansion.
+```
+There is no clip list currently available.
 ```
